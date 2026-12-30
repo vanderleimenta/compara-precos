@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Comparador de Preços Simples</title>
   <meta name="claude:search" content="Comparador de preços por litro, quilo, unidade ou metro. A pessoa digita preço e quantidade de cada embalagem e vê qual compensa mais.">
-  <style>[data-photo-row]{display:none}</style>
   <meta name="description" content="Compare preço por litro, quilo, unidade ou metro e descubra qual embalagem compensa mais." />
   <meta name="theme-color" content="#059669" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23059669'/><g transform='translate(14 14) scale(1.5)' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z'/><path d='m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z'/><path d='M7 21h10'/><path d='M12 3v18'/><path d='M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2'/></g></svg>" />
@@ -13,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
   <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.absolute{position:absolute}.relative{position:relative}.left-3{left:.75rem}.top-1\/2{top:50%}.mx-auto{margin-left:auto;margin-right:auto}.flex{display:flex}.hidden{display:none}.h-4{height:1rem}.h-5{height:1.25rem}.h-9{height:2.25rem}.min-h-screen{min-height:100vh}.w-4{width:1rem}.w-5{width:1.25rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[105px\]{min-width:105px}.min-w-\[130px\]{min-width:130px}.max-w-2xl{max-width:42rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-y-1\/2{--tw-translate-y:-50%}.-translate-y-1\/2,.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.625rem*var(--tw-space-y-reverse))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem*var(--tw-space-y-reverse))}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.rounded-l-lg{border-top-left-radius:.5rem;border-bottom-left-radius:.5rem}.rounded-r-lg{border-top-right-radius:.5rem;border-bottom-right-radius:.5rem}.border{border-width:1px}.border-r-0{border-right-width:0}.border-dashed{border-style:dashed}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225/var(--tw-border-opacity,1))}.bg-emerald-50\/50{background-color:rgba(236,253,245,.5)}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105/var(--tw-bg-opacity,1))}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-2{padding:.5rem}.p-3{padding:.75rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3\.5{padding-top:.875rem;padding-bottom:.875rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pl-8{padding-left:2rem}.pr-2\.5{padding-right:.625rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tracking-wider{letter-spacing:.05em}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.grayscale{--tw-grayscale:grayscale(100%)}.filter,.grayscale{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-colors{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.hover\:border-rose-200:hover{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.hover\:bg-emerald-50:hover{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.hover\:bg-rose-50:hover{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.hover\:text-emerald-600:hover{--tw-text-opacity:1;color:rgb(5 150 105/var(--tw-text-opacity,1))}.hover\:text-rose-600:hover{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-emerald-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(16 185 129/var(--tw-ring-opacity,1))}@media (min-width:640px){.sm\:flex-row{flex-direction:row}.sm\:flex-nowrap{flex-wrap:nowrap}.sm\:items-center{align-items:center}.sm\:py-12{padding-top:3rem;padding-bottom:3rem}}</style>
   <style>
     body {
@@ -69,7 +69,7 @@
     </div>
 
     <!-- Hidden single-row photo input -->
-    <input id="row-photo-input" type="file" accept="image/*" class="hidden" />
+    <input id="row-photo-input" type="file" accept="image/*" capture="environment" class="hidden" />
 
     <!-- Options List -->
     <div id="options-list" class="space-y-2.5"></div>
@@ -264,6 +264,7 @@
                 type="button"
                 data-photo-row="${opt.id}"
                 title="Ler foto da etiqueta"
+                aria-label="Ler foto da etiqueta da Opção ${idx + 1}"
                 class="p-2 text-slate-500 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition-colors"
               >
                 <i data-lucide="camera" class="w-4 h-4"></i>
@@ -327,6 +328,10 @@
     // Transient In-Memory OCR (Zero Storage)
     // ==========================================
     async function preprocessImageInMemory(blob) {
+      if (!blob || !blob.type.startsWith('image/')) {
+        throw new Error('Arquivo de imagem inválido');
+      }
+
       const objectUrl = URL.createObjectURL(blob);
       try {
         const img = await new Promise((resolve, reject) => {
@@ -345,12 +350,16 @@
         canvas.width = w;
         canvas.height = h;
         const ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('Não foi possível processar a imagem');
         ctx.filter = 'grayscale(100%) contrast(135%)';
         ctx.drawImage(img, 0, 0, w, h);
 
-        const processedBlob = await new Promise((resolve) =>
-          canvas.toBlob(resolve, 'image/png')
-        );
+        const processedBlob = await new Promise((resolve, reject) => {
+          canvas.toBlob(result => {
+            if (result) resolve(result);
+            else reject(new Error('Não foi possível processar a imagem'));
+          }, 'image/png');
+        });
 
         // Release canvas memory immediately
         canvas.width = 0;
@@ -362,13 +371,24 @@
       }
     }
 
+    function normalizeOCRNumber(value) {
+      let normalized = value.replace(/\s/g, '');
+      if (normalized.includes(',')) {
+        normalized = normalized.replace(/\./g, '').replace(',', '.');
+      } else if (/^\d{1,3}(?:\.\d{3})+$/.test(normalized)) {
+        normalized = normalized.replace(/\./g, '');
+      }
+      const number = Number(normalized);
+      return Number.isFinite(number) ? number : NaN;
+    }
+
+    function formatOCRNumber(value) {
+      const number = normalizeOCRNumber(value);
+      if (!Number.isFinite(number)) return '';
+      return String(number).replace('.', ',');
+    }
+
     function parseLabelText(rawText) {
-      const text = rawText.replace(/\n+/g, ' ').replace(/\s+/g, ' ').trim();
-
-      let measure = '';
-      let unit = '';
-      let detectedFamily = '';
-
       const unitPatterns = [
         { regex: /\b(\d+(?:[.,]\d+)?)\s*(ml)\b/i, unit: 'ml' },
         { regex: /\b(\d+(?:[.,]\d+)?)\s*(l|lt|lts|litro|litros)\b/i, unit: 'l' },
@@ -379,33 +399,70 @@
         { regex: /\b(\d+(?:[.,]\d+)?)\s*(cm)\b/i, unit: 'cm' },
         { regex: /\b(\d+(?:[.,]\d+)?)\s*(m|mt|mts|metro|metros)\b/i, unit: 'm' }
       ];
-
-      for (const p of unitPatterns) {
-        const m = text.match(p.regex);
-        if (m) {
-          measure = /^[1-9]\d{0,2}(\.\d{3})+$/.test(m[1]) ? m[1] : m[1].replace('.', ',');
-          unit = p.unit;
-          detectedFamily = UNIT_TO_FAMILY[unit];
-          break;
-        }
-      }
-
-      let price = '';
-      const explicitPrice = text.match(/R\$\s*(\d{1,3}(?:\.\d{3})+,\d{2}|\d{1,4}[.,]\d{2})/i);
-      if (explicitPrice) {
-        price = explicitPrice[1].includes(',') ? explicitPrice[1] : explicitPrice[1].replace('.', ',');
-      } else {
-        const allDecimals = [...text.matchAll(/\b(\d{1,4}[.,]\d{2})\b/g)];
-        for (const match of allDecimals) {
-          const candidate = match[1].replace('.', ',');
-          if (candidate !== measure) {
-            price = candidate;
-            break;
+      const lines = rawText.split(/\r?\n/).map(line => line.replace(/\s+/g, ' ').trim()).filter(Boolean);
+      const lineData = lines.map((line, index) => {
+        for (const pattern of unitPatterns) {
+          const match = line.match(pattern.regex);
+          if (match) {
+            const isNutritionLine = /por[cç][aã]o|informa[cç][aã]o nutricional|valor energ[eé]tico|%vd|por\s+100/i.test(line);
+            const isPackageLine = /peso l[ií]quido|conte[uú]do|volume l[ií]quido|quantidade/i.test(line);
+            return {
+              line,
+              measure: formatOCRNumber(match[1]),
+              unit: pattern.unit,
+              score: (isPackageLine ? 20 : 0) - (isNutritionLine ? 50 : 0),
+              index
+            };
           }
         }
+        return { line, measure: '', unit: '', score: 0, index };
+      });
+
+      const unitLine = lineData.filter(item => item.measure)
+        .sort((a, b) => b.score - a.score || a.index - b.index)[0] || { measure: '', unit: '' };
+      const pricePattern = /R\s*\$\s*(\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:[.,]\d{1,2})?)/ig;
+      const explicitPrices = [];
+      lineData.forEach((item, index) => {
+        for (const match of item.line.matchAll(pricePattern)) {
+          const beforePrice = item.line.slice(0, match.index).toLowerCase();
+          explicitPrices.push({
+            value: formatOCRNumber(match[1]),
+            score: 100 + (item.measure ? 5 : 0) +
+              (/\bpor\s*$/.test(beforePrice) ? 10 : 0) +
+              (/\bde\s*$/.test(beforePrice) ? -10 : 0) +
+              (/pre[cç]o|valor|oferta/i.test(item.line) ? 2 : 0),
+            index
+          });
+        }
+      });
+
+      let price = '';
+      if (explicitPrices.length) {
+        explicitPrices.sort((a, b) => b.score - a.score || a.index - b.index);
+        price = explicitPrices[0].value;
+      } else {
+        const decimalPattern = /\b(\d+(?:[.,]\d{2}))\b/g;
+        const decimalPrices = [];
+        lineData.forEach((item, index) => {
+          for (const match of item.line.matchAll(decimalPattern)) {
+            if (item.measure && formatOCRNumber(match[1]) === item.measure) continue;
+            const beforePrice = item.line.slice(0, match.index).toLowerCase();
+            decimalPrices.push({
+              value: formatOCRNumber(match[1]),
+              score: (item.measure ? 5 : 0) +
+                (/\bpor\s*$/.test(beforePrice) ? 10 : 0) +
+                (/\bde\s*$/.test(beforePrice) ? -10 : 0) +
+                (/pre[cç]o|valor|oferta/i.test(item.line) ? 2 : 0),
+              index
+            });
+          }
+        });
+        decimalPrices.sort((a, b) => b.score - a.score || a.index - b.index);
+        price = decimalPrices[0] ? decimalPrices[0].value : '';
       }
 
-      return { price, measure, unit, detectedFamily };
+      const unit = unitLine.unit;
+      return { price, measure: unitLine.measure, unit, detectedFamily: unit ? UNIT_TO_FAMILY[unit] : '' };
     }
 
     function setOCRStatus(message, isError = false) {
@@ -420,7 +477,6 @@
     }
 
     async function processPhotoBlobs(blobs, targetRowId = null) {
-      return; // leitura de fotos indisponível nesta versão
       if (!blobs || blobs.length === 0 || isProcessingOCR) return;
       if (!window.Tesseract) {
         setOCRStatus('Leitor de fotos indisponível no momento. Digite os valores manualmente.', true);
@@ -431,6 +487,7 @@
 
       let worker = null;
       let filledCount = 0;
+      let recognizedCount = 0;
 
       try {
         setOCRStatus('Carregando leitor na memória...');
@@ -451,6 +508,7 @@
           processedBlob = null; // discard reference immediately
 
           const parsed = parseLabelText(result.data.text || '');
+          if (parsed.price || parsed.measure) recognizedCount++;
 
           if (parsed.detectedFamily && parsed.detectedFamily !== state.family) {
             const hasAnyInput = state.options.some(o => o.price.trim() || o.measure.trim());
@@ -478,10 +536,17 @@
           }
 
           if (targetOpt) {
-            if (parsed.price) targetOpt.price = parsed.price;
-            if (parsed.measure && (!parsed.unit || parsed.unit === unitToUse)) targetOpt.measure = parsed.measure;
-            if (parsed.measure && unitToUse === parsed.unit) targetOpt.unit = unitToUse;
-            if (parsed.price || parsed.measure) filledCount++;
+            let didFill = false;
+            if (parsed.price && !(parseNum(targetOpt.price) > 0)) {
+              targetOpt.price = parsed.price;
+              didFill = true;
+            }
+            if (parsed.measure && (!parsed.unit || parsed.unit === unitToUse) && !(parseNum(targetOpt.measure) > 0)) {
+              targetOpt.measure = parsed.measure;
+              if (parsed.unit && parsed.unit === unitToUse) targetOpt.unit = unitToUse;
+              didFill = true;
+            }
+            if (didFill) filledCount++;
           }
         }
 
@@ -489,7 +554,11 @@
         updateResult();
 
         if (filledCount === 0) {
-          setOCRStatus('Não foi possível ler os números da foto. Tente outra ou digite manualmente.', true);
+          if (recognizedCount > 0) {
+            setOCRStatus('Leitura feita; os dados válidos já preenchidos foram mantidos.');
+          } else {
+            setOCRStatus('Não foi possível ler os números da foto. Tente outra ou digite manualmente.', true);
+          }
         }
       } catch (err) {
         setOCRStatus('Erro ao ler a foto. Verifique sua conexão ou digite os valores.', true);
